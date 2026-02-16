@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя ❤️</title>
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.section {
+    padding:80px 20px;
+}
+
+h1 {
+    font-size:42px;
+}
+
+button {
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    color:#ff4b7d;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+.hidden {
+    display:none;
+}
+
+.heart {
+    position: fixed;
+    color: white;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity:1; }
+    100% { transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <h1>С Днём Рождения ❤️</h1>
+    <p>Этот сайт создан только для тебя.</p>
+</div>
+
+<div class="section">
+    <h2>Наша история</h2>
+    <p>День нашей встречи — момент, когда всё изменилось.</p>
+    <p>Первый поцелуй — и я понял, что пропал.</p>
+</div>
+
+<div class="section">
+    <h2>Почему я тебя люблю</h2>
+    <button onclick="showLove()">Нажми сюда</button>
+    <p id="loveText" class="hidden">
+        Потому что ты невероятная. Потому что рядом с тобой я настоящий.
+    </p>
+</div>
+
+<div class="section">
+    <h2>Секрет</h2>
+    <button onclick="showSecret()">НЕ НАЖИМАТЬ</button>
+    <p id="secretText" class="hidden">
+        Я люблю тебя больше, чем могу описать словами.
+    </p>
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("loveText").classList.remove("hidden");
+}
+
+function showSecret() {
+    document.getElementById("secretText").classList.remove("hidden");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
